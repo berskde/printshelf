@@ -33,6 +33,8 @@ type Request struct {
 	ExpectedHash string
 	Manual       Manual
 	Paired       *Pair
+
+	generatedSource string
 }
 type Suggestion struct {
 	Title   string `json:"title"`
@@ -231,6 +233,9 @@ func (s *Store) Change(action string, q Request) (any, error) {
 			return nil, e
 		}
 		r := records[q.Path]
+		if r.Hash != h {
+			r.Source = ""
+		}
 		r.Hash = h
 		if IsGridfinity(folder(q.Path)) {
 			r.Manual = q.Manual
@@ -428,7 +433,7 @@ func (s *Store) install(action string, q Request, records map[string]Record) (Re
 	if e != nil {
 		return result, e
 	}
-	sourceKey := ""
+	sourceKey := q.generatedSource
 	isSTL := strings.EqualFold(filepath.Ext(src), ".stl")
 	if isSTL {
 		if q.Unit == "" {
@@ -460,7 +465,7 @@ func (s *Store) install(action string, q Request, records map[string]Record) (Re
 			dst = filepath.Join(dir, entry.Name())
 			targetHash = h
 		}
-		if (!isSTL && h == inputHash) || (isSTL && r.Hash == h && r.Source == sourceKey) {
+		if (!isSTL && h == inputHash) || (sourceKey != "" && r.Hash == h && r.Source == sourceKey) {
 			if action == "convert" {
 				if _, e := mesh.Read(filepath.Join(dir, entry.Name())); e != nil {
 					return result, e

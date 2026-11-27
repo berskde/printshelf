@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RotateCcw, MousePointer2, Move } from "lucide-react";
-import { type Model, type Params, type Project, meshURL, err } from "./data";
+import { type BinParams, type Model, type Params, type Project, meshURL, err } from "./data";
 import { ModelDimensions } from "./ModelDimensions";
 
 export default function Viewer({ model }: { model: Model }) {
@@ -31,16 +31,21 @@ export function BaseplateDraftViewer({ params }: { params: Params }) {
     <MeshViewer
       source="/baseplate-preview"
       draft={params}
+      footprint={params}
       loadingText="OpenSCAD berechnet die Segmente …"
     />
   );
 }
 
+export function BinDraftViewer({ params }: { params: BinParams }) {
+  return <MeshViewer source="/bin-preview" draft={params} loadingText="OpenSCAD berechnet den Behälter …" />;
+}
+
 function MeshViewer({
-  source, draft, footprint = draft, dimensions, loadingText = "Geometrie wird geladen …",
+  source, draft, footprint, dimensions, loadingText = "Geometrie wird geladen …",
 }: {
   source: string;
-  draft?: Params;
+  draft?: Params | BinParams;
   footprint?: Pick<Params, "width" | "height">;
   dimensions?: Model["dimensions"];
   loadingText?: string;
@@ -50,7 +55,7 @@ function MeshViewer({
   const [status, setStatus] = useState<{ message: string; error?: boolean }>({ message: loadingText });
   const [measured, setMeasured] = useState<{
     source: string;
-    draft?: Params;
+    draft?: Params | BinParams;
     dimensions: Model["dimensions"];
   }>();
   const plateWidth = footprint?.width, plateDepth = footprint?.height;

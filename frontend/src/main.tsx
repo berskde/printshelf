@@ -62,6 +62,7 @@ import { DeleteDialog, type DeleteTarget } from "./DeleteDialog";
 import { Tree } from "./Tree";
 import { Illustration } from "./Illustration";
 import { ProjectCard, ProjectDetails, ProjectForm } from "./Projects";
+import { BinForm } from "./BinForm";
 import "./style.css";
 import "./nav.css";
 
@@ -151,6 +152,7 @@ function App({ collectionChanged }: { collectionChanged: () => void }) {
   const [task, setTask] = useState<Task>(),
     [deleting, setDeleting] = useState<DeleteTarget>(),
     [draft, setDraft] = useState<{ initial?: Params }>(),
+    [binDraft, setBinDraft] = useState(false),
     [settings, setSettings] = useState(false),
     [notice, setNotice] = useState<NoticeData>();
   const searchRef = useRef<HTMLInputElement>(null),
@@ -493,6 +495,15 @@ function App({ collectionChanged }: { collectionChanged: () => void }) {
                     <Plus size={17} /> Grundplatte erstellen
                   </button>}
                 </>
+              ) : area === "gridfinity" ? (
+                <>
+                  <button className="secondary" onClick={pick}>
+                    <Upload size={16} /> Einsätze importieren
+                  </button>
+                  <button className="primary" disabled={!state.root} onClick={() => setBinDraft(true)}>
+                    <Plus size={17} /> Behälter erstellen
+                  </button>
+                </>
               ) : (
                 <button className="primary" onClick={pick}>
                   <Plus size={18} /> Modelle importieren
@@ -610,6 +621,8 @@ function App({ collectionChanged }: { collectionChanged: () => void }) {
                   ? "Ändere die Suche oder die Filter."
                   : area === "plates" && !folder
                     ? "Importiere eine Grundplatte oder erstelle mit GridFlock eine für deine Schublade."
+                    : area === "gridfinity"
+                      ? "Erstelle einen Behälter mit Gridfinity Rebuilt oder ziehe deine 3MF- oder STL-Dateien hierher."
                     : "Ziehe deine 3MF- oder STL-Dateien hierher, um sie in die Sammlung aufzunehmen."}
               </p>
               {query || activeFilters ? (
@@ -625,6 +638,10 @@ function App({ collectionChanged }: { collectionChanged: () => void }) {
               ) : area === "plates" && !folder ? (
                 <button className="secondary" onClick={() => setDraft({})}>
                   <Plus size={16} /> Grundplatte erstellen
+                </button>
+              ) : area === "gridfinity" ? (
+                <button className="secondary" disabled={!state.root} onClick={() => setBinDraft(true)}>
+                  <Plus size={16} /> Behälter erstellen
                 </button>
               ) : (
                 <button className="secondary" onClick={pick}>
@@ -677,6 +694,23 @@ function App({ collectionChanged }: { collectionChanged: () => void }) {
               p,
             ]);
             void refresh();
+          }}
+        />
+      )}
+      {binDraft && state.root && (
+        <BinForm
+          root={state.root}
+          initialFolder={dest}
+          folders={[gridRoot, ...moduleFolders]}
+          online={state.online && !readError}
+          close={() => setBinDraft(false)}
+          done={(path, duplicate) => {
+            const targetFolder = path.split("/").slice(0, -1).join("/");
+            setBinDraft(false);
+            navigate("gridfinity", targetFolder === gridRoot ? "" : targetFolder);
+            setSelected(path);
+            void refresh();
+            notify(duplicate ? "Bereits vorhanden" : "Behälter erstellt", duplicate ? "neutral" : "success");
           }}
         />
       )}

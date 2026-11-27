@@ -40,6 +40,15 @@ export type State = {
 };
 export type NamingTemplates = { model: string; gridfinity: string };
 export type Printer = { name: string; bedWidth: number; bedHeight: number };
+export type BinParams = {
+  gridX: number;
+  gridY: number;
+  heightU: number;
+  compartmentsX: number;
+  compartmentsY: number;
+  stackingLip: boolean;
+  magnetHoles: boolean;
+};
 export type Pair = { path: string; name: string; pattern?: string };
 export type Params = {
   name: string;

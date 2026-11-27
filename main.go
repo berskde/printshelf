@@ -82,6 +82,7 @@ func main() {
 	mux.Handle("/", application.BundledAssetFileServer(assets))
 	mux.HandleFunc("POST /api/{action}", d.api)
 	mux.HandleFunc("GET /mesh", d.geometry)
+	mux.HandleFunc("POST /bin-preview", binPreview)
 	mux.HandleFunc("GET /baseplate-mesh", d.baseplateMesh)
 	mux.HandleFunc("POST /baseplate-preview", d.baseplatePreview)
 	mux.HandleFunc("GET /preview", d.preview)
@@ -188,6 +189,12 @@ func (d *desktop) action(r *http.Request) (any, error) {
 		return nil, err
 	}
 	switch action {
+	case "createBin":
+		var q collection.BinRequest
+		if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+			return nil, err
+		}
+		return store.CreateBin(r.Context(), q, d.currentTemplates())
 	case "addModelPhotos", "setModelCover", "removeModelPhoto":
 		return changeModelPhotos(store, r)
 	case "generate", "projects", "open", "openBaseplate", "suggest":

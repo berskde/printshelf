@@ -861,26 +861,26 @@ fieldset legend {
 .form-grid fieldset label {
   font-weight: 400;
 }
-.baseplate-form label,
-.baseplate-form input,
-.baseplate-form select {
+.generator-form label,
+.generator-form input,
+.generator-form select {
   font-weight: 400;
 }
-dialog[open]:has(> .baseplate-editor),
+dialog[open]:has(> .generator-editor),
 dialog[open]:has(> .baseplate-details),
-.baseplate-editor {
+.generator-editor {
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-dialog:has(> .baseplate-editor) {
+dialog:has(> .generator-editor) {
   width: min(510px, calc(100vw - 24px));
 }
-.baseplate-form,
+.generator-form,
 .baseplate-details {
   overflow-y: auto;
 }
-.baseplate-form + footer,
+.generator-form + footer,
 .baseplate-details + footer {
   flex: none;
   flex-wrap: wrap;
@@ -986,7 +986,7 @@ footer {
   width: 100%;
   height: clamp(210px, 37vh, 410px);
 }
-.baseplate-draft-preview .viewport,
+.generator-preview .viewport,
 .baseplate-details .viewport {
   height: min(54dvh, 540px);
 }

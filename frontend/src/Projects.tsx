@@ -82,7 +82,7 @@ export function ProjectForm({
   return (
     <Dialog title="Grundplatte erstellen" close={close} busy={busy}>
       <form
-        className="baseplate-editor"
+        className="generator-editor"
         onSubmit={async (e) => {
           e.preventDefault();
           setBusy(true);
@@ -96,7 +96,7 @@ export function ProjectForm({
           }
         }}
       >
-        <div className="dialog-body form-grid baseplate-form">
+        <div className="dialog-body form-grid generator-form">
           <label>
             Name der Grundplatte
             <input
@@ -185,7 +185,7 @@ export function ProjectForm({
       </form>
       {preview && (
         <Dialog title="3D-Vorschau" close={() => setPreview(false)} wide>
-          <div className="dialog-body baseplate-draft-preview">
+          <div className="dialog-body generator-preview">
             <Suspense fallback={<p role="status">3D-Ansicht wird geladen …</p>}>
               <DraftViewer params={p} />
             </Suspense>

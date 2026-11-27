@@ -475,7 +475,9 @@ func (s *Store) Scan() {
 				delete(records, from)
 				changedRecords = true
 			}
-		} else if ok && rec.Hash != m.Hash {
+		} else if ok && rec.Hash != m.Hash && m.Stamp == seen[rel] {
+			// A first scan after replacement can still display the previous mesh
+			// until the new file is stable. Keep the new import record in that case.
 			rec.Hash = m.Hash
 			rec.Source = ""
 			records[rel] = rec
