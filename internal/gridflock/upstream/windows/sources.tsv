@@ -1,0 +1,100 @@
+sha256	archive	destination	url	fallback
+257fc50aabda457452d74f8fe9b053b2f0d50ab3298b068132d708137426ae44	OpenSCAD-fc4b81fc5fa4552407502caac1b96b0203259c56.tar.gz	openscad	https://codeload.github.com/openscad/openscad/tar.gz/fc4b81fc5fa4552407502caac1b96b0203259c56
+399e712bd653a85e1507fbb02de8032d264e235a8e62e7028cee91f0490418b6	Clipper2-c7f820f6a03fa91f189b866d27bf40dfe47abaa6.tar.gz	openscad/submodules/Clipper2	https://codeload.github.com/PolyClipping/Clipper2/tar.gz/c7f820f6a03fa91f189b866d27bf40dfe47abaa6
+d0139ed0e0934f51d4748e0dab19e7147cac5efc35f6d3bfa844a19fbb3bfd14	OpenCSG-9bf122715213dca05e70993dd8672fe3aa36c518.tar.gz	openscad/submodules/OpenCSG	https://codeload.github.com/floriankirsch/OpenCSG/tar.gz/9bf122715213dca05e70993dd8672fe3aa36c518
+742d68ebb4fa88fb8ba3dea8de2094829730b2d246c7f4f4ad7eac3314ac6c5f	manifold-32271a1a999ce721ffaf5ab10e9746ceeb696547.tar.gz	openscad/submodules/manifold	https://codeload.github.com/elalish/manifold/tar.gz/32271a1a999ce721ffaf5ab10e9746ceeb696547
+7ced84a659a95454ce08b725af56331164e6b8673310e5a9a5c612576145456f	mimalloc-30b2d9d89099bee08e9f67a1ffb3e12e7ba45227.tar.gz	openscad/submodules/mimalloc	https://codeload.github.com/microsoft/mimalloc/tar.gz/30b2d9d89099bee08e9f67a1ffb3e12e7ba45227
+98f25152be7305263189e1167c7b65a79328b335d1cf4861f592318a36d031ae	sanitizers-cmake-bcb1fc68616e9645ca5acea2992412606373ab04.tar.gz	openscad/submodules/sanitizers-cmake	https://codeload.github.com/arsenm/sanitizers-cmake/tar.gz/bcb1fc68616e9645ca5acea2992412606373ab04
+47e1fc20a3af4e19e802ce3b5c36ce9fb2e8bbb3782b7db650074f30ee6dca07	MXE-90e8f05874b943a5ed535d3e59f640753af07065.tar.gz	mxe	https://codeload.github.com/openscad/mxe/tar.gz/90e8f05874b943a5ed535d3e59f640753af07065
+106eb0b99624c10164d6c92af6da341368d1aaf35a834178ac903c5f514bc090	OpenSCAD-Docker-db6d50453240ad5fd9f383bea78591d6337fce9f.tar.gz	docker-openscad	https://codeload.github.com/openscad/docker-openscad/tar.gz/db6d50453240ad5fd9f383bea78591d6337fce9f
+3068128c75cda9f898ccb4211d360246e8e195ffcc9dfb655b23ae23a54800e8	binutils-2.47.tar.bz2	mxe/pkg	https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.bz2	https://ftpmirror.gnu.org/binutils/binutils-2.47.tar.bz2
+5c1d40cb8e19adbf740a4ec2da35b3e58f3f5804b1dce44deb53df72193cbc6c	boost_1_92_0.tar.bz2	mxe/pkg	https://archives.boost.io/release/1.92.0/source/boost_1_92_0.tar.bz2
+98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f	brotli-v1.2.1.tar.gz	mxe/pkg	https://github.com/google/brotli/releases/download/v1.2.1/brotli-1.2.1.tar.gz	https://github.com/google/brotli/archive/v1.2.1.tar.gz
+ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269	bzip2-1.0.8.tar.gz	mxe/pkg	https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz
+1c767308174337a74694da0f3ec069c271452163a1ef4540964c50c301f157d4	cairo-1.18.6.tar.xz	mxe/pkg	https://cairographics.org/releases/cairo-1.18.6.tar.xz
+a6b129576328fcefad00cb72035bc87bc98b6a76aec0f4b59bed76d67a399b1f	ccache-3.6.tar.xz	mxe/pkg	https://www.samba.org/ftp/ccache/ccache-3.6.tar.xz
+8e7ce1e30e8ffcb3e69d153c3a561bb1f38bbb4becd8e6544cbaa0fb2889af62	CGAL-6.2.1-library.tar.xz	mxe/pkg	https://github.com/CGAL/cgal/releases/download/v6.2.1/CGAL-6.2.1-library.tar.xz	https://github.com/CGAL/cgal/archive/v6.2.1.tar.gz
+bd24c30d80a7744ae84b845ff080cc8453b06c622ef01066564108e9cefc44cf	cmake-4.4.4.tar.gz	mxe/pkg	https://www.cmake.org/files/v4.4/cmake-4.4.4.tar.gz
+0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2	dbus-1.16.2.tar.xz	mxe/pkg	https://dbus.freedesktop.org/releases/dbus/dbus-1.16.2.tar.xz
+f61a874bc9163ab488accb364fd681d109870c86e8071f4710cbcdcbaf9f2565	dlfcn-win32-v1.4.2.tar.gz	mxe/pkg	https://github.com/dlfcn-win32/dlfcn-win32/archive/v1.4.2.tar.gz
+42fd4d980ea86426e457b24bdfa835a6f5ad9517ddb01cdb42b99ab9c8dd5dc9	double-conversion-v3.4.0.tar.gz	mxe/pkg	https://github.com/google/double-conversion/archive/v3.4.0.tar.gz
+b4c198460eba6f28d34894e3a5710998818515104d6e74e5cc331ce31e46e626	eigen-3.4.0.tar.bz2	mxe/pkg	https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.bz2
+775e8a68f81a748a401dc3168318d4a39484eb4f954726f21517c8f42c0ba984	expat-2.9.0.tar.bz2	mxe/pkg	https://downloads.sourceforge.net/project/expat/expat/2.9.0/expat-2.9.0.tar.bz2	https://github.com/libexpat/libexpat/releases/download/R_2_9_0/expat-2.9.0.tar.bz2
+8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e	ffmpeg-9.0.2.tar.xz	mxe/pkg	https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+8d28f79d2017cbe1fbb7da84b2502c86421b4f45860234d2f4ab5b35564c8d01	fontconfig-2.18.3.tar.bz2	mxe/pkg	https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.3/fontconfig-2.18.3.tar.bz2
+674dcaff25010e09e450aec458b8870d9e98c46f99538db457ab659b321d9989	freeglut-3.8.0.tar.gz	mxe/pkg	https://downloads.sourceforge.net/project/freeglut/freeglut/3.8.0/freeglut-3.8.0.tar.gz
+93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5	freetype-2.15.0.tar.xz	mxe/pkg	https://downloads.sourceforge.net/project/freetype/freetype2/2.15.0/freetype-2.15.0.tar.xz
+6949dcde27d41cebad1fd741fcafc36d55a1020d2d872d4a6eb3914caabbada2	fribidi-v1.0.17.tar.xz	mxe/pkg	https://github.com/fribidi/fribidi/releases/download/v1.0.17/fribidi-1.0.17.tar.xz	https://github.com/fribidi/fribidi/archive/v1.0.17.tar.gz
+752b6f567beac83159c77a7680b1316bdd784738bff9a9d070112c09da90f6d9	gcc-14.4.0.tar.xz	mxe/pkg	https://ftp.gnu.org/gnu/gcc/gcc-14.4.0/gcc-14.4.0.tar.xz	https://www.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-14.4.0/gcc-14.4.0.tar.xz
+d6342cbe1411a2fe7d139bfed80c2d63b1babc92acfedc72501cc105184f61ee	gettext-1.0.tar.lz	mxe/pkg	https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.lz	https://ftpmirror.gnu.org/gettext/gettext-1.0.tar.lz
+04de91e7e6763039bc11940095cd9c7f880baba82196a7765f727ac05a993c95	glew-2.1.0.tgz	mxe/pkg	https://downloads.sourceforge.net/project/glew/glew/2.1.0/glew-2.1.0.tgz
+93c941aa17d5eb1d53fe838365f29a8b4e539c222a256d974ec8f30fc413e396	glib-2.90.1.tar.xz	mxe/pkg	https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz
+a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898	gmp-6.3.0.tar.xz	mxe/pkg	https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz
+ffed8ec1bf09c2426d4f14aae377de4753b53e537d685e604e99a8b16ca9c97e	gnutls-3.8.13.tar.xz	mxe/pkg	https://gnupg.org/ftp/gcrypt/gnutls/v3.8/gnutls-3.8.13.tar.xz	https://www.mirrorservice.org/sites/ftp.gnupg.org/gcrypt/gnutls/v3.8/gnutls-3.8.13.tar.xz
+968536e9abd782f07f7954044c0c4020199fcdd39b41d221ec42d2a3be4a44df	harfbuzz-15.0.0.tar.xz	mxe/pkg	https://github.com/harfbuzz/harfbuzz/releases/download/15.0.0/harfbuzz-15.0.0.tar.xz	https://github.com/harfbuzz/harfbuzz/archive/15.0.0.tar.gz
+3a2e7a47604ba702f345878308e6fefeca612ee895cf4a5f222e7955fabfe0c0	icu4c-release-78.3.tar.gz	mxe/pkg	https://github.com/unicode-org/icu/releases/download/release-78.3/icu4c-78.3-sources.tgz	https://github.com/unicode-org/icu/archive/release-78-3.tar.gz
+fcf78dd9656c10eb8cf9fbd5f59a0b6b01386205fe1934b3b287a0a1898145c0	isl-0.24.tar.bz2	mxe/pkg	https://libisl.sourceforge.io/isl-0.24.tar.bz2	https://gcc.gnu.org/pub/gcc/infrastructure/isl-0.24.tar.bz2
+8b9eaa13242690ebd03e1728ab1edf97a81a78ed6e83624d493655f31ac95ab5	jpegsrc.v10.tar.gz	mxe/pkg	https://www.ijg.org/files/jpegsrc.v10.tar.gz
+3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb	lame-4.0.tar.gz	mxe/pkg	https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz
+66772c95359d70012a3e97c3aadfb40564cc2cbcf8a5d4bc64d8144c4cb20fb2	lib3mfv2-v2.5.0.tar.gz	mxe/pkg	https://github.com/3MFConsortium/lib3mf/releases/download/v2.5.0/lib3mf-2.5.0.tar.gz	https://github.com/3MFConsortium/lib3mf/archive/v2.5.0.tar.gz
+5ba42655d7e8c5e87bba3ffc8a2b1bc19c29904240126bb0d4b924f39429219f	libass-0.17.1.tar.gz	mxe/pkg	https://github.com/libass/libass/releases/download/0.17.1/libass-0.17.1.tar.gz	https://github.com/libass/libass/archive/0.17.1.tar.gz
+478ffd68a0f5dde8ef6ca989b7f035b5a0a22c599142e5cd3ff7b03bbebe5f2b	libbluray-1.3.4.tar.bz2	mxe/pkg	https://download.videolan.org/pub/videolan/libbluray/1.3.4/libbluray-1.3.4.tar.bz2
+4799974becdeeedf0db00115bc63f60ea3fe4b25f1dfdb6903505839a720e46f	libbs2b-3.1.0.tar.bz2	mxe/pkg	https://downloads.sourceforge.net/project/bs2b/libbs2b/3.1.0/libbs2b-3.1.0.tar.bz2
+128b467c4ed03264c187405172a4e83049342cc8cc2f655f53a2d0ee9d3772f4	libcaca-0.99.beta19.tar.gz	mxe/pkg	https://caca.zoy.org/files/libcaca/libcaca-0.99.beta19.tar.gz
+d5e9a6638ddbd2513ddb54518eb67e4bbe6fa707bcc01c10f6212f0a088d819d	libffi-3.7.1.tar.gz	mxe/pkg	https://github.com/libffi/libffi/releases/download/v3.7.1/libffi-3.7.1.tar.gz	https://github.com/libffi/libffi/archive/v3.7.1.tar.gz
+88dd96a8c0464eca144fc791ae60cd31cd8ee78321e67397e25fc095c4a19aa6	libiconv-1.19.tar.gz	mxe/pkg	https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.tar.gz
+f557911bf6171621e1f72ff35f5b1825bb35b52ed45325dcdee931e5d3c0787a	libidn2-2.3.8.tar.gz	mxe/pkg	https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz
+e6f7c31de684f4b89ee27e5cd6262bf96f2a5b117ba938d2d606cf6220f05935	liblsmash-v2.14.5.tar.gz	mxe/pkg	https://github.com/l-smash/l-smash/archive/v2.14.5.tar.gz
+83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638	libogg-1.3.6.tar.gz	mxe/pkg	https://downloads.xiph.org/releases/ogg/libogg-1.3.6.tar.gz
+d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389	libpng-1.6.59.tar.xz	mxe/pkg	https://downloads.sourceforge.net/project/libpng/libpng16/1.6.59/libpng-1.6.59.tar.xz	https://ftp-osl.osuosl.org/pub/libpng/src/libpng16/libpng-1.6.59.tar.xz
+0a7eb168e2f21353fb6d84da152e4512126f7dc48ccb0be80578c565413444c1	libsamplerate-0.1.9.tar.gz	mxe/pkg	https://www.mega-nerd.com/SRC/libsamplerate-0.1.9.tar.gz
+1d8a444a223cc5464240777346e125de51d8e6abf0b8bac742ac84609167dc87	libtasn1-4.21.0.tar.gz	mxe/pkg	https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.21.0.tar.gz
+279327339903b544c28a92aeada7d0dcfd0397b59c2f368cc698ac56f515906e	libtheora-1.2.0.tar.gz	mxe/pkg	https://downloads.xiph.org/releases/theora/libtheora-1.2.0.tar.gz
+2ef1067c16c97db930fd740cc9bc3d3ba9a583804ae5ac42cc3e8719e49e191e	libtool-2.6.2.tar.xz	mxe/pkg	https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.xz
+5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c	libunistring-1.4.2.tar.xz	mxe/pkg	https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.xz
+0e982409a9c3fc82ee06e08205b1355e5c6aa4c36bca58146ef399621b0ce5ab	libvorbis-1.3.7.tar.gz	mxe/pkg	https://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.gz
+1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a	libvpx-v1.17.0.tar.gz	mxe/pkg	https://github.com/webmproject/libvpx/archive/v1.17.0.tar.gz
+98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821	libxml2-2.15.4.tar.xz	mxe/pkg	https://download.gnome.org/sources/libxml2/2.14/libxml2-2.15.4.tar.xz	https://ftp.osuosl.org/pub/blfs/conglomeration/libxml2/libxml2-2.15.4.tar.xz
+905ae156f7590f4f3ab251cb79a0a48023848a7ae176143ec9467a9421bdb699	libzip-rel-1.5.2.tar.gz	mxe/pkg	https://github.com/nih-at/libzip/releases/download/rel-1-5-2/libzip-rel-1-5-2.tar.gz	https://github.com/nih-at/libzip/archive/rel-1-5-2.tar.gz
+c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072	lzo-2.10.tar.gz	mxe/pkg	https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz
+7cdb35c571dd0c187f806f569285829d31b4aba4feb93957a034b0b1e887e276	mariadb-connector-c-v3.4.11.tar.gz	mxe/pkg	https://github.com/mariadb-corporation/mariadb-connector-c/releases/download/v3.4.11/mariadb-connector-c-3.4.11.tar.gz	https://github.com/mariadb-corporation/mariadb-connector-c/archive/v3.4.11.tar.gz
+efd4bb08cdb7c365a812cd4e6c9202ab55b2f22cdcd13c7d6c4f9647b799a4ef	mesa-26.2.0.tar.xz	mxe/pkg	https://archive.mesa3d.org/mesa-26.2.0.tar.xz
+ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743	meson-1.12.1.tar.gz	mxe/pkg	https://github.com/mesonbuild/meson/releases/download/1.12.1/meson-1.12.1.tar.gz	https://github.com/mesonbuild/meson/archive/1.12.1.tar.gz
+ee6edc110c6b63d0469f4f05ef187564b310cc8a88b6566310a4aebd48b612c7	mingw-libgnurx-2.6.1-src.tar.gz	mxe/pkg	https://github.com/TimothyGu/libgnurx/releases/download/libgnurx-2.6.1/mingw-libgnurx-2.6.1-src.tar.gz	https://github.com/TimothyGu/libgnurx/archive/libgnurx-2.6.1.tar.gz
+6eaf921d9eb987d3820b364ea9775bc19b965ec81490b6fdd716526c28e1995c	mingw-w64-v14.0.0.tar.bz2	mxe/pkg	https://downloads.sourceforge.net/project/mingw-w64/mingw-w64/mingw-w64-release/mingw-w64-v14.0.0.tar.bz2
+ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8	mpc-1.3.1.tar.gz	mxe/pkg	https://ftp.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz
+b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01	mpfr-4.2.2.tar.xz	mxe/pkg	https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz	https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz
+31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee	mpg123-1.33.7.tar.bz2	mxe/pkg	https://downloads.sourceforge.net/project/mpg123/mpg123/1.33.7/mpg123-1.33.7.tar.bz2
+87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d	nasm-3.02.tar.xz	mxe/pkg	https://www.nasm.us/pub/nasm/releasebuilds/3.02/nasm-3.02.tar.xz
+79748d95d231a57c7dbb0e3537afeb11187427589584ac8551049f513889cb57	ncurses-fe7c48d.tar.gz	mxe/pkg	https://github.com/mirror/ncurses/tarball/fe7c48d/ncurses-fe7c48d.tar.gz
+3addbc00da01846b232fb3bc453538ea5468da43033f21bb345cb1e9073f5094	nettle-4.0.tar.gz	mxe/pkg	https://www.lysator.liu.se/~nisse/archive/nettle-4.0.tar.gz
+974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17	ninja-v1.13.2.tar.gz	mxe/pkg	https://github.com/ninja-build/ninja/archive/v1.13.2.tar.gz
+9b5d68bf1874a7b393432410c7e8c376f174d2602179883845d2508152153ff0	nsis-3.06.1-src.tar.bz2	mxe/pkg	https://downloads.sourceforge.net/project/nsis/NSIS 3/3.06.1/nsis-3.06.1-src.tar.bz2
+191288b52e1e6b17198000b64d77d194bb65e791be46ebc606e9b091781e2070	onetbb-v2023.1.0.tar.gz	mxe/pkg	https://github.com/uxlfoundation/oneTBB/archive/v2023.1.0.tar.gz
+483eb4061088e2b34b358e47540b5d495a96cd468e361050fae615b1809dc4a1	opencore-amr-0.1.6.tar.gz	mxe/pkg	https://downloads.sourceforge.net/project/opencore-amr/opencore-amr/opencore-amr-0.1.6.tar.gz
+5ac5df73b1ad3340dd6705ff90e009f1a946bb9536c21c2263a6f974265664c0	OpenCSG-1.8.2.tar.gz	mxe/pkg	https://www.opencsg.org/OpenCSG-1.8.2.tar.gz
+325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9	openssl-4.0.3.tar.gz	mxe/pkg	https://github.com/openssl/openssl/releases/download/openssl-4.0.3/openssl-4.0.3.tar.gz	https://github.com/openssl/openssl/archive/openssl-4.0.3.tar.gz
+6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1	opus-1.6.1.tar.gz	mxe/pkg	https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz
+53c156e1ba416a20da8e65395daa132da0d80e76910424caca3fcdae7831d384	pcre2-10.49.tar.bz2	mxe/pkg	https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2	https://github.com/PCRE2Project/pcre2/archive/pcre2-10.49.tar.gz
+d09c44ebc3bd5bee7021c79f922fe8fb2fb57f7320f55e97ff9914d2346a591c	pixman-0.46.4.tar.gz	mxe/pkg	https://cairographics.org/releases/pixman-0.46.4.tar.gz	https://xorg.freedesktop.org/archive/individual/lib/pixman-0.46.4.tar.gz
+91b2e5d7ce06583d5920c373b61d7d6554cd085cbd61ed176c7ff7ff3032523d	pkgconf-da179fd.tar.gz	mxe/pkg	https://github.com/pkgconf/pkgconf/tarball/da179fd/pkgconf-da179fd.tar.gz
+dfe13c6acc9d85dfcba76ccc8061e71a223957a6c02f3c343b30a9d43a4cdd4d	QScintilla_src-2.14.1.tar.gz	mxe/pkg	https://www.riverbankcomputing.com/static/Downloads/QScintilla/2.14.1/QScintilla_src-2.14.1.tar.gz
+78cf1c283795312a7fa31c73eb7f7f556b48374adc484f10ad5a3c0bcb59264e	qt5compat-everywhere-src-6.12.0.tar.xz	mxe/pkg	https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qt5compat-everywhere-src-6.12.0.tar.xz
+a951bd163c7b80fc6b8c88d7668fb56abf91c152373e13c10666763238131307	qtbase-everywhere-src-6.12.0.tar.xz	mxe/pkg	https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz
+3143f53b64257ba2a0685c940f5dce476c75871ff86b516de45cfd54ea93a62d	qtmultimedia-everywhere-src-6.12.0.tar.xz	mxe/pkg	https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtmultimedia-everywhere-src-6.12.0.tar.xz
+c7d84f436e1aaef39fdcadebf2bd71bdf24dc69497e13f2e0198873cbbfea2ab	qtshadertools-everywhere-src-6.12.0.tar.xz	mxe/pkg	https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtshadertools-everywhere-src-6.12.0.tar.xz
+e4ab39534ec97987b1b9b60ef7f4d3253d5912a69f8c713a01753174a4029331	qtsvg-everywhere-src-6.12.0.tar.xz	mxe/pkg	https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtsvg-everywhere-src-6.12.0.tar.xz
+642e90860b746fa18fac08c7a22de6bfa86110ae7c56d7f136f7e5fb0d8f4f44	scons-local-3.1.2.tar.gz	mxe/pkg	https://downloads.sourceforge.net/project/scons/scons-local/3.1.2/scons-local-3.1.2.tar.gz
+d6d316a793e5e348155f0dd93b979798933fb98aa1edebcc108829d6474aad00	SDL-1.2.15.tar.gz	mxe/pkg	https://www.libsdl.org/release/SDL-1.2.15.tar.gz
+95d39bc3de037fbdfa722623737340648de4f180a601b0afad27645d150b99e0	SDL2-2.26.2.tar.gz	mxe/pkg	https://github.com/libsdl-org/SDL/releases/download/release-2.26.2/SDL2-2.26.2.tar.gz	https://github.com/libsdl-org/SDL/archive/release-2.26.2.tar.gz
+4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea	speex-1.2.1.tar.gz	mxe/pkg	https://downloads.xiph.org/releases/speex/speex-1.2.1.tar.gz
+926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e	sqlite-autoconf-3540100.tar.gz	mxe/pkg	https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz
+96db34d48a9e3aa13736a48744b56dfb76731ac9bb5193c716de8534c9fd709d	vidstab-v1.1.2.tar.gz	mxe/pkg	https://github.com/georgmartius/vid.stab/archive/v1.1.2.tar.gz
+5652b391e0f0e296417b841b02987d3fd33e6c0af342c69542cbb016a71d9d4e	vo-amrwbenc-0.1.3.tar.gz	mxe/pkg	https://downloads.sourceforge.net/project/opencore-amr/vo-amrwbenc/vo-amrwbenc-0.1.3.tar.gz
+6eeb82934e69fd51e043bd8c5b0d152839638d1ce7aa4eea65a3fedcf83ff224	x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2	mxe/pkg	https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.bz2
+40b1ea0453e0309f0eba934e0ddf533f8f6295966679e8894e8f1c1c8d5e1210	x265_4.2.tar.gz	mxe/pkg	https://bitbucket.org/multicoreware/x265_git/downloads/x265_4.2.tar.gz
+abbdcbd39555691dd1c9b4d08f0a031376a3b211652c0d8b3b8aa9be1303ce2d	xvidcore-1.3.7.tar.gz	mxe/pkg	https://downloads.xvid.com/downloads/xvidcore-1.3.7.tar.gz
+0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9	xz-v5.8.4.tar.gz	mxe/pkg	https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz	https://github.com/tukaani-project/xz/archive/v5.8.4.tar.gz
+3dce6601b495f5b3d45b59f7d2492a340ee7e84b5beca17e48f862502bd5603f	yasm-1.3.0.tar.gz	mxe/pkg	https://www.tortall.net/projects/yasm/releases/yasm-1.3.0.tar.gz
+d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3	zlib-v1.3.2.tar.xz	mxe/pkg	https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.xz	https://github.com/madler/zlib/archive/v1.3.2.tar.gz
+37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3	zstd-v1.5.7.tar.gz	mxe/pkg	https://github.com/facebook/zstd/archive/v1.5.7.tar.gz
