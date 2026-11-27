@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light dark;
+
+  /* The mark and the primary action keep the same orange in both modes. */
+  --brand: var(--color-orange-300);
+  --brand-tint-weight: 75%;
+  --brand-tint: color-mix(in srgb, var(--brand) var(--brand-tint-weight), var(--surface));
+  --brand-ink: var(--color-zinc-900);
+  --brand-rim: color-mix(in srgb, var(--color-orange-100) 20%, transparent);
+
+  /* Surfaces, text and boundaries. The native title bars mirror --paper and --ink. */
+  --paper: var(--color-zinc-50);
+  --surface: var(--color-white);
+  --surface-muted: var(--color-zinc-100);
+  --ink: var(--color-zinc-900);
+  --muted: var(--color-zinc-600);
+  --line: var(--color-zinc-200);
+  --control-line: color-mix(in srgb, var(--color-zinc-500) 65%, var(--color-zinc-400));
+  --badge-bg: var(--color-zinc-200);
+  --badge-ink: var(--color-zinc-700);
+  --overlay: color-mix(in srgb, var(--surface) 95%, transparent);
+  --backdrop: color-mix(in srgb, var(--color-zinc-950) 45%, transparent);
+  --shadow: var(--color-zinc-900);
+
+  /* Actions, selections and feedback */
+  --primary: var(--brand);
+  --on-primary: var(--brand-ink);
+  --selection: color-mix(in srgb, var(--brand) 15%, var(--surface));
+  --selection-line: var(--color-orange-700);
+  --focus: var(--selection-line);
+  --success-ink: var(--color-green-800);
+  --warning-bg: var(--color-amber-50);
+  --warning-ink: var(--color-amber-900);
+  --warning-line: var(--color-amber-600);
+  --error-bg: var(--color-red-50);
+  --danger-ink: var(--color-red-800);
+  --error-line: var(--color-red-400);
+  --danger: var(--color-red-700);
+  --on-danger: var(--color-white);
+
+  /* Mix with the current surface or action color so hover follows the theme. */
+  --hover-wash: color-mix(in srgb, var(--ink) 10%, transparent);
+  --surface-hover: color-mix(in srgb, var(--surface) 90%, var(--ink));
+  --line-hover: color-mix(in srgb, var(--line) 75%, var(--muted));
+  --control-line-hover: color-mix(in srgb, var(--control-line) 80%, var(--ink));
+  --text-hover: color-mix(in srgb, var(--muted) 35%, var(--ink));
+  --primary-hover: color-mix(in srgb, var(--primary) 75%, var(--color-orange-100));
+  --selection-hover: color-mix(in srgb, var(--selection) 85%, var(--brand));
+  --danger-hover: color-mix(in srgb, var(--danger) 85%, var(--ink));
+  --danger-surface-hover: color-mix(in srgb, var(--surface) 90%, var(--danger-ink));
+
+  /* Shared stages for thumbnails, illustrations, the plan and the 3D viewer */
+  --stage: var(--surface-muted);
+  --empty-line: var(--color-zinc-300);
+  --empty-dots: color-mix(in srgb, var(--color-zinc-500) 25%, transparent);
+  --viewer-grid-major: var(--color-zinc-400);
+  --viewer-grid-minor: var(--color-zinc-300);
+  --plan-label: var(--color-orange-950);
+  --plan-edge: color-mix(in srgb, var(--plan-label) 70%, var(--brand-tint));
+  --mat-top: var(--color-zinc-600);
+  --mat-bottom: var(--color-zinc-700);
+  --mat-edge: var(--color-zinc-800);
+  --mat-grid: var(--color-zinc-400);
+  --illustration-shadow: var(--color-zinc-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: var(--color-zinc-900);
+    --surface: var(--color-zinc-800);
+    --surface-muted: color-mix(in srgb, var(--surface) 70%, var(--paper));
+    --ink: var(--color-zinc-100);
+    --muted: var(--color-zinc-400);
+    --line: var(--color-zinc-700);
+    --control-line: color-mix(in srgb, var(--color-zinc-400) 30%, var(--color-zinc-500));
+    --badge-bg: var(--color-zinc-700);
+    --badge-ink: var(--color-zinc-200);
+    --backdrop: color-mix(in srgb, var(--color-zinc-950) 75%, transparent);
+    --shadow: var(--color-black);
+
+    --selection-line: var(--color-orange-300);
+    --success-ink: var(--color-green-300);
+    --warning-bg: color-mix(in srgb, var(--color-amber-900) 30%, var(--surface));
+    --warning-ink: var(--color-amber-200);
+    --warning-line: var(--color-amber-700);
+    --error-bg: color-mix(in srgb, var(--color-red-900) 30%, var(--surface));
+    --danger-ink: var(--color-red-300);
+    --error-line: var(--color-red-700);
+    --danger: var(--color-red-300);
+    --on-danger: var(--color-red-950);
+
+    --empty-line: var(--color-zinc-600);
+    --empty-dots: color-mix(in srgb, var(--color-zinc-500) 35%, transparent);
+    --viewer-grid-major: var(--color-zinc-500);
+    --viewer-grid-minor: var(--color-zinc-700);
+    --mat-top: var(--color-zinc-700);
+    --mat-bottom: var(--color-zinc-800);
+    --mat-edge: var(--color-zinc-900);
+    --illustration-shadow: var(--color-zinc-950);
+  }
+}

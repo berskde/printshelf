@@ -1,0 +1,18 @@
+:root {
+  /* The collection thumbnail renderer uses the same sRGB filament. */
+  --filament: var(--primary);
+  --light-source: var(--color-white);
+  --light-ground: var(--color-zinc-400);
+}
+
+.empty-art .filament {
+  --filament-pigment: var(--filament);
+  --filament-shadow: var(--color-zinc-900);
+  --filament-top: color-mix(in srgb, var(--filament-pigment) 80%, var(--light-source));
+  --filament-rim: color-mix(in srgb, var(--filament-pigment) 60%, var(--light-source));
+  --filament-wall-lit: color-mix(in srgb, var(--filament-pigment) 85%, var(--filament-shadow));
+  --filament-wall: color-mix(in srgb, var(--filament-pigment) 75%, var(--filament-shadow));
+  --filament-wall-shade: color-mix(in srgb, var(--filament-pigment) 60%, var(--filament-shadow));
+  --filament-recess: color-mix(in srgb, var(--filament-pigment) 50%, var(--filament-shadow));
+  --filament-deep: color-mix(in srgb, var(--filament-pigment) 30%, var(--filament-shadow));
+}

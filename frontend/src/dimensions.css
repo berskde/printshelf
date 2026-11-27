@@ -1,0 +1,43 @@
+.model-dimensions {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 6px;
+  flex-wrap: wrap;
+  color: var(--ink);
+  font: 12px/1.4 var(--mono);
+}
+.card-info .model-dimensions {
+  margin-top: 4px;
+}
+.model-dimensions abbr {
+  font: 11px/1.4 Barlow, sans-serif;
+  color: var(--muted);
+  text-decoration: none;
+}
+.viewer-dimensions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--overlay);
+  font-size: 12px;
+}
+.viewer-dimensions dt {
+  color: var(--muted);
+}
+.viewer-dimensions dd {
+  margin: 0;
+  text-align: right;
+  font: 11px/1.4 var(--mono);
+}
+.viewer .reset {
+  left: 10px;
+  right: auto;
+}
