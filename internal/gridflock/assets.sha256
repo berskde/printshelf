@@ -1,5 +1,6 @@
 7b9d39ef7ebdf343f5c40cdb618d37352dbd45dee9372eaa244d0f4ca2437ed9  ./LICENSE
 799eab97e99096cf4b731f3f7679c5f95e2fc085bd95d7b8b8949c2d40da5080  ./gridfinity-rebuilt-openscad/LICENSE
+582c381faec8ba2ecc1bd58c036ad2e214810f15e8a337099d761108df415590  ./gridfinity-rebuilt-openscad/gridfinity-rebuilt-bins.scad
 cd5a795ed4ca94c36889f8c246f7d86008027ee4d3206672a2e2deec6764839c  ./gridfinity-rebuilt-openscad/src/core/base.scad
 f2308ba230d0e653800878fef21db51098adbb87c4dfaa8c13282d598f332a8e  ./gridfinity-rebuilt-openscad/src/core/bin.scad
 cb4d1e1f6419e20e8350bdae2a3a8e5eb4773d96b3cd42ee4b2841b94c0c449a  ./gridfinity-rebuilt-openscad/src/core/cutouts.scad

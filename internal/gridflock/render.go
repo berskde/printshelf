@@ -25,7 +25,7 @@ func vector(x, y float64) string {
 
 func (g generator) run(ctx context.Context, out string, options ...string) error {
 	p := g.params
-	args := []string{"--hardwarnings", "--backend=Manifold", "-o", out}
+	var args []string
 	for _, d := range []string{
 		"plate_size=" + vector(p.Width, p.Height),
 		"bed_size=" + vector(p.BedWidth, p.BedHeight),
@@ -36,9 +36,13 @@ func (g generator) run(ctx context.Context, out string, options ...string) error
 	} {
 		args = append(args, "-D", d)
 	}
-	args = append(args, options...)
-	cmd := exec.CommandContext(ctx, g.cli, append(args, g.script)...)
-	cmd.Dir = filepath.Dir(g.script)
+	return runOpenSCAD(ctx, g.cli, g.script, out, append(args, options...)...)
+}
+
+func runOpenSCAD(ctx context.Context, cli, script, out string, options ...string) error {
+	args := append([]string{"--hardwarnings", "--backend=Manifold", "-o", out}, options...)
+	cmd := exec.CommandContext(ctx, cli, append(args, script)...)
+	cmd.Dir = filepath.Dir(script)
 	hideConsole(cmd)
 	log, err := cmd.CombinedOutput()
 	if err != nil || strings.Contains(string(log), "ERROR:") {

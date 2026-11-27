@@ -48,10 +48,14 @@ func publishCache(version, entry string, populate func(string) error) (string, e
 }
 
 func generatorPath() (string, error) {
+	return templatePath("gridflock.scad")
+}
+
+func templatePath(entry string) (string, error) {
 	// A PrintShelf adapter change can update the assets at the same upstream commit.
 	digest := sha256.Sum256(resourceChecksums)
 	cacheVersion := fmt.Sprintf("gridflock-%s-%x", Version, digest[:8])
-	return publishCache(cacheVersion, "gridflock.scad", func(dir string) error {
+	return publishCache(cacheVersion, entry, func(dir string) error {
 		src, err := fs.Sub(templates, "assets")
 		if err != nil {
 			return err
