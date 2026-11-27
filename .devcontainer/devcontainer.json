@@ -1,0 +1,27 @@
+{
+  "name": "PrintShelf",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "26",
+      "nodeGypDependencies": false,
+      "pnpmVersion": "none"
+    }
+  },
+  "containerUser": "dev",
+  "init": true,
+  "forwardPorts": [8080, 9245],
+  "mounts": ["source=codex-data,target=/home/dev/.codex,type=volume"],
+  "postCreateCommand": {
+    "codex": "npm install -g @openai/codex",
+    "go": "go mod download && go install tool && bash internal/mesh/prepare.sh linux",
+    "frontend": "cd frontend && npm ci"
+  },
+  "customizations": {
+    "jetbrains": {
+      "backend": "GoLand"
+    }
+  }
+}

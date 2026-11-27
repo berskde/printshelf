@@ -1,0 +1,10 @@
+frontend/node_modules/
+frontend/dist/*
+!frontend/dist/.keep
+/dist/
+internal/gridflock/native/openscad.zip
+internal/mesh/native/*.zip
+/resource_windows_amd64.syso
+.printshelf.json
+.printshelf.lock
+.printshelf-*
