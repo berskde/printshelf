@@ -19,8 +19,8 @@ The following links lead to the original sources used in the release. The Go mod
 | Vite 8.3.8 and Rolldown 1.2.19 runtime helpers | [Vite](https://github.com/vitejs/vite/tree/b39e6e63dcbfc3cf4be871acf3554efbd6d0e268), [Rolldown](https://github.com/rolldown/rolldown/tree/b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab) |
 | Barlow and IBM Plex Mono, Fontsource 5.3.0 | [Barlow](https://github.com/fontsource/font-files/tree/02b28c06b126c852a5b966b44aef777ca923f6f6/fonts/google/barlow), [IBM Plex Mono](https://github.com/fontsource/font-files/tree/02b28c06b126c852a5b966b44aef777ca923f6f6/fonts/google/ibm-plex-mono) |
 
-## Baseplate generator
+## Gridfinity generators
 
-The PrintShelf source archive includes the GridFlock templates, their license, the openGrid model credits and the Gridfinity Rebuilt sources used by the application. Changes to the generator and their upstream revisions are described in `internal/gridflock/SOURCES.md`.
+The PrintShelf source archive includes the original Gridfinity Rebuilt 2.0.0 bin generator, the GridFlock baseplate templates, their dependencies and licenses, and the openGrid model credits. The upstream revisions and changes to GridFlock are described in `internal/gridflock/SOURCES.md`.
 
 The Windows executable also contains OpenSCAD. Its release assets include the source archives and a separate OpenSCAD source index with the exact upstream build, dependencies, patches and build instructions. Keep the source downloads and this index available alongside the executable. For Linux, the user supplies the OpenSCAD installation.

@@ -14,9 +14,9 @@ Die Windows-EXE trägt dasselbe hellorangefarbene Symbol mit anthrazitfarbenen L
 
 Die Bildschirmfotos zeigen PrintShelf im Dunkelmodus. Die Anwendung übernimmt das helle oder dunkle Farbschema deines Systems, auch wenn du es im laufenden Betrieb wechselst.
 
-**Windows x64** benötigt die WebView2 Runtime. Die EXE enthält lib3mf und OpenSCAD samt Ressourcen. Auf Windows 10 N und 11 N benötigt der mitgelieferte Grundplattengenerator zusätzlich die Windows-Medienkomponenten. Du kannst sie als optionale Funktion installieren. [Media Feature Pack für Windows N](https://support.microsoft.com/de-de/windows/experience/platform-variants/media-feature-pack-list-for-windows-n-editions)
+**Windows x64** benötigt die WebView2 Runtime. Die EXE enthält lib3mf und OpenSCAD samt Ressourcen für Behälter und Grundplatten. Auf Windows 10 N und 11 N benötigt OpenSCAD zusätzlich die Windows-Medienkomponenten. Du kannst sie als optionale Funktion installieren. [Media Feature Pack für Windows N](https://support.microsoft.com/de-de/windows/experience/platform-variants/media-feature-pack-list-for-windows-n-editions)
 
-Die Version für **Linux amd64** wird für Debian Trixie mit glibc 2.41 gebaut. Du benötigst GTK 4 und WebKitGTK 6.0 sowie WebGL 2 für die 3D-Ansicht. Für die Vorschau eines Grundplattenentwurfs und das Erzeugen neuer Grundplatten brauchst du außerdem eine kompatible OpenSCAD-Kommandozeilenversion mit Manifold-Unterstützung. [Anforderungen an den Generator](internal/gridflock/SOURCES.md)
+Die Version für **Linux amd64** wird für Debian Trixie mit glibc 2.41 gebaut. Du benötigst GTK 4 und WebKitGTK 6.0 sowie WebGL 2 für die 3D-Ansicht. Für die Entwurfsvorschau und das Erzeugen von Behältern und Grundplatten brauchst du außerdem eine lokale OpenSCAD-Kommandozeilenversion mit Manifold-Unterstützung. [Anforderungen an OpenSCAD](internal/gridflock/SOURCES.md)
 
 ## Modelle verwalten und nachdrucken
 
@@ -31,6 +31,10 @@ In der 3D-Ansicht drehst du das Modell mit gedrückter linker Maustaste und vers
 - **Modelle, Grundplatten und Ordner löschen.** Wähle beim Modell **Löschen** oder bei einer Grundplatte **Grundplatte löschen**. Vor dem Löschen siehst du den betroffenen Pfad, bei GridFlock auch die Projektdatei und die Segmentdateien. Einen leeren Ordner kannst du im Ordnerbaum auswählen und mit **Ordner löschen** entfernen.
 
 ### Gridfinity-Einsätze und Grundplatten
+
+- **Behälter erstellen.** Öffne **Gridfinity → Einsätze → Behälter erstellen**, gib dem Behälter einen Namen und wähle den Zielordner. Lege das Rastermaß, die Höhe in U und die Anzahl der Fächer in beiden Richtungen fest. Stapelrand und Aufnahmen für Magnete mit 6 mm Durchmesser und 2 mm Höhe sind einzeln wählbar. Die **3D-Vorschau** zeigt deinen Entwurf vor dem Speichern. Der voreingestellte Behälter mit 2 × 1 Rasterfeldern und 3 U misst mit Stapelrand rund 83,5 × 41,5 × 24,55 mm. Beim Erstellen speichert PrintShelf die druckfertige 3MF mit deiner Gridfinity-Dateinamenvorlage. Über **Im Slicer öffnen** kannst du sie direkt drucken.
+
+  ![3D-Vorschau eines Behälters mit 3 × 2 Rasterfeldern, drei Fächern und Stapelrand. Die gemessenen Außenmaße betragen 125,5 × 83,5 × 24,55 mm.](docs/screenshots/bin-preview.png)
 
 - **Einsätze prüfen.** Unter **Gridfinity → Einsätze** findest du die Modelle aus dem Ordner `Gridfinity/` und seinen Unterordnern. Du kannst nach Rastermaß, Höhe in U und Stapelrand filtern und diese Angaben manuell ergänzen. In der Detailansicht siehst du den geometrischen Prüfbefund anhand von Gridfinity Rebuilt 2.0.0 sowie deine manuellen Angaben. Für allgemeine Modelle gibt es ein Notizfeld. [Geometrieprüfung und Toleranzen](internal/rebuilt/REFERENCE.md)
 - **Grundplatten erstellen.** Unter **Gridfinity → Grundplatten** kannst du eine vorhandene Grundplatte importieren oder mit GridFlock eine neue erstellen. Gib die Schubladenmaße ein und prüfe die nutzbare Druckfläche. Jedes Grundplattenprojekt speichert seine Druckbettmaße und den optionalen Druckernamen für spätere Nachdrucke und neue Entwürfe. Puzzleverbinder an Kreuzungen sind voreingestellt. Randverbinder und Magnetaufnahmen kannst du unabhängig voneinander zuschalten. Die **3D-Vorschau** zeigt, wie die Grundplatte für dein Druckbett aufgeteilt wird. Die Segmente sind mit etwas Abstand dargestellt, damit du die Verbindungskanten siehst. Die Maße beziehen sich auf die zusammengesetzte Grundplatte.
