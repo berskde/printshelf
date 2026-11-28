@@ -13,7 +13,6 @@ import (
 	"math"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -301,15 +300,14 @@ func (d *desktop) action(r *http.Request) (any, error) {
 		return store.Change(action, q)
 	}
 }
+
 func launchSlicer(slicer, file string) error {
 	if slicer == "" {
 		return errors.New("Bitte zuerst einen Slicer auswählen")
 	}
-	cmd := exec.Command(slicer, file)
-	if err := cmd.Start(); err != nil {
+	if err := startSlicer(slicer, file); err != nil {
 		return fmt.Errorf("Der Slicer konnte nicht gestartet werden: %w", err)
 	}
-	go cmd.Wait()
 	return nil
 }
 
