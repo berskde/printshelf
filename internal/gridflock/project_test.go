@@ -185,3 +185,22 @@ func TestIndependentPuzzleConnectors(t *testing.T) {
 		counts[n] = connector
 	}
 }
+
+// A drawer of whole grid cells has no edge padding. The outer half of a
+// corner connector must not leave a sliver that touches the plate only along
+// a line, because lib3mf rejects such non-manifold segments.
+func TestGenerateWithoutEdgePadding(t *testing.T) {
+	if testing.Short() {
+		t.Skip("integration test requires a local OpenSCAD CLI")
+	}
+	for _, connector := range []string{"intersection", "both"} {
+		params := Params{Name: "Ganze Raster", Width: 630, Height: 336, BedWidth: 256, BedHeight: 256, AlignX: .5, AlignY: .5, Connector: connector}
+		project, err := Generate(t.Context(), t.TempDir(), params)
+		if err != nil {
+			t.Fatalf("%s: %v", connector, err)
+		}
+		if len(project.Segments) != 6 {
+			t.Fatalf("%s: expected six segments, got %d", connector, len(project.Segments))
+		}
+	}
+}

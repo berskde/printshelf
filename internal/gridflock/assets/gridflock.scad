@@ -865,11 +865,14 @@ module segment_intersection_connectors(positive, trace, size, padding, connector
     if (len(trace.x) > 0 || !positive) intersection() {
         translate([bounds_min.x, -size.y/2 - 20]) square([bounds_max.x - bounds_min.x, size.y + 40]);
         union() {
-            if (!connector[_WEST]) {
+            // PrintShelf: without padding the outer half has no room. Its
+            // clipped remainder would only touch the plate along the cell
+            // corner's tangent line and leave a non-manifold edge.
+            if (!connector[_WEST] && padding[_WEST] > 0) {
                 if (connector[_SOUTH]) navigate_corner(size, trace, padding, [0, 0], _SOUTH, _WEST) rotate([0, 0, -90]) puzzle_female(positive);
                 if (connector[_NORTH]) navigate_corner(size, trace, padding, [0, last.y], _NORTH, _WEST) mirror([1, 0]) rotate([0, 0, 90]) puzzle_male(positive, size.y);
             }
-            if (!connector[_EAST]) {
+            if (!connector[_EAST] && padding[_EAST] > 0) {
                 if (connector[_SOUTH]) navigate_corner(size, trace, padding, [last.x, 0], _SOUTH, _EAST) mirror([1, 0]) rotate([0, 0, -90]) puzzle_female(positive);
                 if (connector[_NORTH]) navigate_corner(size, trace, padding, [last.x, last.y], _NORTH, _EAST) rotate([0, 0, 90]) puzzle_male(positive, size.y);
             }
@@ -878,11 +881,11 @@ module segment_intersection_connectors(positive, trace, size, padding, connector
     if (len(trace.y) > 0 || !positive) intersection() {
         translate([-size.x/2 - 20, bounds_min.y]) square([size.x + 40, bounds_max.y - bounds_min.y]);
         union() {
-            if (!connector[_SOUTH]) {
+            if (!connector[_SOUTH] && padding[_SOUTH] > 0) {
                 if (connector[_WEST]) navigate_corner(size, trace, padding, [0, 0], _SOUTH, _WEST) mirror([0, 1]) rotate([0, 0, 180]) puzzle_female(positive);
                 if (connector[_EAST]) navigate_corner(size, trace, padding, [last.x, 0], _SOUTH, _EAST) puzzle_male(positive, size.x);
             }
-            if (!connector[_NORTH]) {
+            if (!connector[_NORTH] && padding[_NORTH] > 0) {
                 if (connector[_WEST]) navigate_corner(size, trace, padding, [0, last.y], _NORTH, _WEST) rotate([0, 0, 180]) puzzle_female(positive);
                 if (connector[_EAST]) navigate_corner(size, trace, padding, [last.x, last.y], _NORTH, _EAST) mirror([0, 1]) puzzle_male(positive, size.x);
             }
