@@ -13,8 +13,15 @@
   "containerUser": "dev",
   "init": true,
   "forwardPorts": [8080, 9245],
-  "mounts": ["source=codex-data,target=/home/dev/.codex,type=volume"],
+  "mounts": [
+    "source=claude-data,target=/home/dev/.claude,type=volume",
+    "source=codex-data,target=/home/dev/.codex,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/dev/.claude"
+  },
   "postCreateCommand": {
+    "claude": "npm install -g @anthropic-ai/claude-code",
     "codex": "npm install -g @openai/codex",
     "go": "go mod download && go install tool && bash internal/mesh/prepare.sh linux",
     "frontend": "cd frontend && npm ci"

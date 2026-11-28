@@ -48,6 +48,12 @@ RUN groupadd --gid 1000 dev \
     --shell /bin/bash \
     --no-log-init \
     dev \
-  && install -d -m 0700 -o dev -g dev /home/dev/.codex
+  && install \
+    -d \
+    -m 0700 \
+    -o dev \
+    -g dev \
+    /home/dev/.claude \
+    /home/dev/.codex
 
 USER dev
