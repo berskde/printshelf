@@ -90,6 +90,9 @@ export const empty: State = {
   scanning: true,
   templates: { model: "{name}", gridfinity: "{name}_{grid}_{u}" },
 };
+// Sent as bytes, so WebView2 forwards the body to Go unchanged.
+type RawBody = { bytes: Uint8Array<ArrayBuffer>; type: string };
+const isRaw = (body: unknown): body is RawBody => body instanceof Object && "bytes" in body && body.bytes instanceof Uint8Array;
 export async function api<T = Record<string, never>>(
   action: string,
   body: unknown = {},
@@ -100,10 +103,10 @@ export async function api<T = Record<string, never>>(
     response = await fetch("/api/" + action, {
       method: "POST",
       headers: {
-        ...(body instanceof FormData ? {} : { "Content-Type": "application/json" }),
+        "Content-Type": isRaw(body) ? body.type : "application/json",
         ...(collectionRoot && { "X-PrintShelf-Collection": encodeURIComponent(collectionRoot) }),
       },
-      body: body instanceof FormData ? body : JSON.stringify(body),
+      body: isRaw(body) ? body.bytes : JSON.stringify(body),
     });
   } catch (cause) {
     throw new Error("PrintShelf konnte nicht erreicht werden. Bitte versuche es erneut.", { cause });
@@ -132,9 +135,32 @@ export function photoURL(root: string, model: Model, photo: ModelPhoto, thumbnai
   return `/model-photo?${query}`;
 }
 export async function addModelPhotos(root: string, model: Model, files: File[]): Promise<void> {
-  const body = new FormData();
-  for (const file of files) body.append("photos", file);
-  await api(`addModelPhotos?${modelQuery(model)}`, body, root);
+  await api(`addModelPhotos?${modelQuery(model)}`, await multipart("photos", files), root);
+}
+// On Windows, WebView2 does not pass the file contents of a FormData body on
+// to PrintShelf. Encode the multipart body in the page instead.
+export async function multipart(field: string, files: File[]): Promise<RawBody> {
+  const random = crypto.getRandomValues(new Uint8Array(16));
+  const boundary = "PrintShelf" + Array.from(random, (b) => b.toString(16).padStart(2, "0")).join("");
+  const text = new TextEncoder();
+  const parts: Uint8Array[] = [];
+  for (const file of files) {
+    const name = file.name.replace(/[\\"]/g, "\\$&").replace(/[\r\n]/g, " ");
+    parts.push(text.encode(
+      `--${boundary}\r\nContent-Disposition: form-data; name="${field}"; filename="${name}"\r\n` +
+      `Content-Type: ${file.type || "application/octet-stream"}\r\n\r\n`,
+    ));
+    parts.push(new Uint8Array(await file.arrayBuffer()));
+    parts.push(text.encode("\r\n"));
+  }
+  parts.push(text.encode(`--${boundary}--\r\n`));
+  const bytes = new Uint8Array(parts.reduce((size, part) => size + part.length, 0));
+  let offset = 0;
+  for (const part of parts) {
+    bytes.set(part, offset);
+    offset += part.length;
+  }
+  return { bytes, type: `multipart/form-data; boundary=${boundary}` };
 }
 export async function setModelCover(root: string, model: Model, photo: ModelPhoto): Promise<void> {
   await api("setModelCover", { path: model.path, expectedHash: model.hash, photo: photo.path }, root);
