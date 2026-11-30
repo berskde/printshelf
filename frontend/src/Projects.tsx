@@ -1,7 +1,7 @@
 import { lazy, Suspense, useState } from "react";
-import { Box, Copy, ExternalLink, Layers, LayoutGrid, Plus, Trash2 } from "lucide-react";
+import { Box, Copy, ExternalLink, Layers, LayoutGrid, Package, Plus, Trash2 } from "lucide-react";
 import { Dialog } from "./Dialog";
-import { api, type Params, type Printer, type Project, err, millimetres } from "./data";
+import { api, type Model, type Params, type Printer, type Project, err, millimetres } from "./data";
 
 const DraftViewer = lazy(() =>
   import("./Viewer").then(m => ({ default: m.BaseplateDraftViewer })),
@@ -9,6 +9,9 @@ const DraftViewer = lazy(() =>
 const SavedViewer = lazy(() =>
   import("./Viewer").then(m => ({ default: m.BaseplateViewer })),
 );
+const DrawerPreview = lazy(() => import("./DrawerPreview"));
+
+export type PlateView = "plan" | "3d" | "drawer";
 
 export function ProjectForm({
   collectionRoot,
@@ -242,8 +245,18 @@ export function ProjectDetails({
   revision,
   clone,
   remove,
+  plan,
+  view,
+  setView,
+  models,
+  drawerRevision,
 }: {
   p: Project;
+  plan: () => void;
+  view: PlateView;
+  setView: (view: PlateView) => void;
+  models: Model[];
+  drawerRevision: number;
   close: () => void;
   open: (path: string) => void;
   openAll: () => Promise<void>;
@@ -252,20 +265,28 @@ export function ProjectDetails({
   clone: () => void;
   remove: () => void;
 }) {
-  const [show3D, setShow3D] = useState(false);
   const [opening, setOpening] = useState(false);
+  const [planned, setPlanned] = useState<boolean>();
   return (
     <Dialog title={p.params.name} close={close} wide>
       <div className="dialog-body baseplate-details">
         <div className="view-toggle baseplate-views" role="group" aria-label="Ansicht der Grundplatte">
-          <button type="button" aria-pressed={!show3D} onClick={() => setShow3D(false)}>
+          <button type="button" aria-pressed={view === "plan"} onClick={() => setView("plan")}>
             <LayoutGrid size={16} /> Draufsicht
           </button>
-          <button type="button" aria-pressed={show3D} onClick={() => setShow3D(true)}>
+          <button type="button" aria-pressed={view === "3d"} onClick={() => setView("3d")}>
             <Box size={16} /> 3D-Ansicht
           </button>
+          <button type="button" aria-pressed={view === "drawer"} onClick={() => setView("drawer")}>
+            <Package size={16} /> Schublade
+          </button>
         </div>
-        {show3D ? (
+        {view === "drawer" ? (
+          <Suspense fallback={<p role="status">Anordnung wird geladen …</p>}>
+            <DrawerPreview project={p} root={collectionRoot} models={models} revision={drawerRevision}
+              loaded={setPlanned} />
+          </Suspense>
+        ) : view === "3d" ? (
           <Suspense fallback={<p role="status">3D-Ansicht wird geladen …</p>}>
             <SavedViewer project={p} collectionRoot={collectionRoot} revision={revision} />
           </Suspense>
@@ -277,6 +298,7 @@ export function ProjectDetails({
             <p className="muted">Wähle eine Nummer, um dieses Segment im Slicer zu öffnen.</p>
           </>
         )}
+        {view !== "drawer" && <>
         <div className="facts">
           <span>
             Grundplattenmaß
@@ -307,6 +329,7 @@ export function ProjectDetails({
           {p.segments.length > 36 ? "OrcaSlicer unterstützt bis zu 36 Druckplatten pro Datei. Öffne die Segmente über die Draufsicht."
             : "Beim gemeinsamen Öffnen erhält jedes Segment eine eigene Druckplatte in OrcaSlicer."}
         </p>
+        </>}
       </div>
       <footer>
         <button className="secondary delete-action" onClick={remove}>
@@ -315,13 +338,17 @@ export function ProjectDetails({
         <button className="secondary" onClick={clone}>
           <Copy size={16} /> Einstellungen übernehmen
         </button>
-        <button className="primary" disabled={opening || p.segments.length === 0 || p.segments.length > 36}
+        {view === "drawer" ? (
+          <button className="primary" onClick={plan}>
+            <Package size={16} /> {planned ? "Schublade bearbeiten" : "Schublade planen"}
+          </button>
+        ) : <button className="primary" disabled={opening || p.segments.length === 0 || p.segments.length > 36}
           onClick={async () => {
             setOpening(true);
             try { await openAll(); } finally { setOpening(false); }
           }}>
           <ExternalLink size={16} /> {opening ? "3MF wird vorbereitet …" : "Alle Segmente im Slicer öffnen"}
-        </button>
+        </button>}
       </footer>
     </Dialog>
   );

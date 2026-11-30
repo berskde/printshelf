@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { Events } from "@wailsio/runtime";
 import {
@@ -61,8 +61,10 @@ import { Detail } from "./Detail";
 import { DeleteDialog, type DeleteTarget } from "./DeleteDialog";
 import { Tree } from "./Tree";
 import { Illustration } from "./Illustration";
-import { ProjectCard, ProjectDetails, ProjectForm } from "./Projects";
+import { ProjectCard, ProjectDetails, ProjectForm, type PlateView } from "./Projects";
 import { BinForm } from "./BinForm";
+
+const DrawerPlanner = lazy(() => import("./DrawerPlanner"));
 import "./style.css";
 import "./nav.css";
 
@@ -153,12 +155,18 @@ function App({ collectionChanged }: { collectionChanged: () => void }) {
     [deleting, setDeleting] = useState<DeleteTarget>(),
     [draft, setDraft] = useState<{ initial?: Params }>(),
     [binDraft, setBinDraft] = useState(false),
+    [planning, setPlanning] = useState(false),
+    [plateView, setPlateView] = useState<PlateView>("plan"),
+    [drawerRevision, setDrawerRevision] = useState(0),
     [settings, setSettings] = useState(false),
     [notice, setNotice] = useState<NoticeData>();
   const searchRef = useRef<HTMLInputElement>(null),
     pending = useRef(0),
     projectRevision = useRef(0),
     timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => {
+    if (!projectFolder) setPlanning(false);
+  }, [projectFolder]);
   const refresh = useCallback(async () => {
     const id = ++pending.current;
     try {
@@ -673,11 +681,33 @@ function App({ collectionChanged }: { collectionChanged: () => void }) {
           close={() => setProjectFolder("")}
           remove={() => setDeleting({kind: "project", project})}
           open={path => openInSlicer({ path })}
+          plan={() => setPlanning(true)}
+          view={plateView}
+          setView={setPlateView}
+          models={state.models}
+          drawerRevision={drawerRevision}
           clone={() => {
             setDraft({ initial: project.params });
             setProjectFolder("");
           }}
         />
+      )}
+      {project && planning && state.root && (
+        <Suspense fallback={null}>
+          <DrawerPlanner
+            project={project}
+            root={state.root}
+            models={state.models}
+            online={state.online && !readError}
+            binFolders={[gridRoot, ...state.folders.filter(f => f.startsWith(gridRoot + "/"))]}
+            openModel={path => openInSlicer({ path })}
+            refresh={() => void refresh()}
+            close={() => {
+              setPlanning(false);
+              setDrawerRevision(r => r + 1);
+            }}
+          />
+        </Suspense>
       )}
       {draft && state.root && (
         <ProjectForm

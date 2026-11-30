@@ -1274,3 +1274,424 @@ footer {
     grid-template-columns: repeat(auto-fill, minmax(143px, 1fr));
   }
 }
+
+/* Drawer planner */
+dialog[open].wide:has(> .drawer-planner) {
+  width: min(1320px, calc(100vw - 35px));
+  height: calc(100dvh - 38px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.drawer-planner {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+}
+.drawer-planner > p {
+  grid-column: 1 / -1;
+}
+.drawer-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+.drawer-viewer {
+  flex: 1;
+  min-height: 260px;
+  outline-offset: 2px;
+}
+.drawer-viewer .viewport {
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.drawer-viewer .viewer-help {
+  right: 10px;
+  flex-wrap: wrap;
+}
+.drawer-history {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+}
+.drawer-history button {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: var(--overlay);
+}
+.drawer-facts {
+  margin: 0;
+  align-items: flex-start;
+  gap: 18px 24px;
+}
+.drawer-height {
+  font-size: 14px;
+  color: var(--muted);
+}
+.drawer-height strong {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink);
+}
+.drawer-height input {
+  width: 64px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--control-line);
+  padding: 0 2px;
+  line-height: inherit;
+  -moz-appearance: textfield;
+}
+.drawer-height input::-webkit-inner-spin-button {
+  display: none;
+}
+.drawer-height input:hover {
+  border-bottom-color: var(--control-line-hover);
+}
+.drawer-height input:focus-visible {
+  outline: none;
+  border-bottom: 1px solid var(--focus);
+}
+
+/* Navigation cube */
+.view-cube {
+  position: absolute;
+  top: 16px;
+  right: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 6px 4px 4px;
+}
+.view-cube-stage {
+  position: relative;
+}
+.view-cube-face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  grid-template: 22% 56% 22% / 22% 56% 22%;
+  backface-visibility: hidden;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--control-line);
+  box-sizing: border-box;
+}
+.view-cube-face > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 9px Barlow, sans-serif;
+  color: var(--muted);
+  pointer-events: none;
+}
+.view-cube-face > button {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+.view-cube-face > button:hover,
+.view-cube-face > button:focus-visible {
+  background: color-mix(in srgb, var(--brand) 65%, transparent);
+  outline: none;
+}
+.view-cube-tools {
+  display: flex;
+  gap: 2px;
+}
+.view-cube-tools .icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--overlay);
+  color: var(--muted);
+}
+.view-cube-tools .icon:hover {
+  color: var(--ink);
+}
+
+/* Planner side bar: the selection stays in place, the lists scroll below it. */
+.drawer-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+.drawer-side h3 {
+  font-size: 16px;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+}
+.drawer-side .muted {
+  overflow-wrap: anywhere;
+}
+.drawer-hint {
+  flex: none;
+  line-height: 1.5;
+  padding: 12px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+.drawer-selected {
+  flex: none;
+  max-height: 66%;
+  overflow-y: auto;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+.drawer-selected header {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.drawer-selected header h3 {
+  flex: 1;
+  min-width: 0;
+  margin-right: 6px;
+}
+.drawer-selected header .icon {
+  border-radius: 6px;
+  color: var(--muted);
+}
+.drawer-selected header .icon:hover {
+  background: var(--hover-wash);
+  color: var(--ink);
+}
+.drawer-selected header .delete-action:hover {
+  color: var(--danger-ink);
+}
+.drawer-selected dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+}
+.drawer-selected dl div {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+}
+.drawer-selected dt {
+  color: var(--muted);
+}
+.drawer-selected dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.drawer-selected label {
+  font-weight: 400;
+}
+.drawer-new-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 13px;
+}
+.drawer-new-fields small {
+  grid-column: 2 / -1;
+  align-self: center;
+}
+.drawer-new-fields small {
+  font-size: 12px;
+}
+.drawer-actions:empty {
+  display: none;
+}
+.drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.drawer-actions button {
+  padding-inline: 10px;
+  font-size: 13px;
+}
+.drawer-tabs {
+  flex: none;
+  align-self: stretch;
+}
+.drawer-tabs button {
+  flex: 1;
+}
+.drawer-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-right: 2px;
+}
+.drawer-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.drawer-search svg {
+  position: absolute;
+  left: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.drawer-search input {
+  width: 100%;
+  padding-left: 32px;
+}
+.drawer-catalog details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.drawer-catalog details summary small {
+  font: 11px var(--mono);
+}
+.drawer-catalog ul,
+.drawer-parts ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.drawer-catalog button[draggable] {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  text-align: left;
+  cursor: grab;
+}
+.drawer-catalog > button[draggable] {
+  border: 1px dashed var(--control-line);
+}
+.drawer-catalog button[draggable]:is(:hover, :focus-visible) {
+  background: var(--surface-hover);
+  border-color: var(--line);
+}
+.drawer-catalog button[draggable] svg {
+  flex: none;
+  margin-top: 2px;
+}
+.drawer-catalog span,
+.drawer-parts span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.drawer-catalog strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+.drawer-catalog small,
+.drawer-parts small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.drawer-parts li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 14px;
+}
+.drawer-parts li[data-planned] strong {
+  color: var(--muted);
+}
+.drawer-planner + footer {
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.drawer-error,
+.drawer-discard {
+  margin-right: auto;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.drawer-error {
+  color: var(--danger-ink);
+}
+@media (max-width: 960px) {
+  .drawer-planner {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .drawer-viewer {
+    min-height: 52dvh;
+  }
+  .drawer-side,
+  .drawer-panel {
+    overflow: visible;
+  }
+}
+
+/* Drawer tab in the baseplate details */
+.drawer-preview .view-cube {
+  top: 14px;
+}
+.drawer-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 48px 24px;
+  margin-bottom: 11px;
+  border-radius: 8px;
+  background: var(--stage);
+  color: var(--muted);
+}
+.drawer-empty h3 {
+  color: var(--ink);
+  font-size: 19px;
+}
+.drawer-empty p {
+  max-width: 46ch;
+  line-height: 1.5;
+}
+.drawer-empty button {
+  margin-top: 8px;
+}
+.drawer-skipped li {
+  display: flex;
+  gap: 9px;
+  padding: 7px 9px;
+  color: var(--muted);
+}
+.drawer-skipped li svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--warning-line);
+}
+.drawer-skipped strong {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+}

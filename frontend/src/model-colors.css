@@ -3,6 +3,20 @@
   --filament: var(--primary);
   --light-source: var(--color-white);
   --light-ground: var(--color-zinc-400);
+  /* Drawer planner */
+  --drawer-plate: var(--color-zinc-400);
+  --drawer-placeholder: var(--color-sky-400);
+  --drawer-selected: var(--color-orange-600);
+  --drawer-issue: var(--color-red-500);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --drawer-plate: var(--color-zinc-500);
+    --drawer-placeholder: var(--color-sky-300);
+    --drawer-selected: var(--color-orange-400);
+    --drawer-issue: var(--color-red-400);
+  }
 }
 
 .empty-art .filament {

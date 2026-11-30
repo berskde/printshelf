@@ -12,16 +12,18 @@ const initialBin: BinParams = {
 type Count = "gridX" | "gridY" | "heightU" | "compartmentsX" | "compartmentsY";
 type Result = { path: string; status: "ok" | "duplicate" | "conflict"; currentHash?: string };
 
-export function BinForm({ root, initialFolder, folders, online, close, done }: {
+export function BinForm({ root, initialFolder, folders, online, initialName = "", initialBin: start = initialBin, close, done }: {
   root: string;
   initialFolder: string;
   folders: string[];
   online: boolean;
+  initialName?: string;
+  initialBin?: BinParams;
   close: () => void;
   done: (path: string, duplicate: boolean) => void;
 }) {
-  const [bin, setBin] = useState(initialBin);
-  const [name, setName] = useState("");
+  const [bin, setBin] = useState(start);
+  const [name, setName] = useState(initialName);
   const [folder, setFolder] = useState(initialFolder);
   const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState(false);

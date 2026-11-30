@@ -66,7 +66,12 @@ func (d *desktop) baseplateMesh(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, userMessage(err), http.StatusBadRequest)
 		return
 	}
-	parts, err := gridflock.SavedPreview(r.Context(), project, files)
+	// The drawer planner places bins on the assembled plate.
+	preview := gridflock.SavedPreview
+	if q.Get("assembled") == "1" {
+		preview = gridflock.Assembly
+	}
+	parts, err := preview(r.Context(), project, files)
 	if err != nil {
 		http.Error(w, userMessage(err), http.StatusUnprocessableEntity)
 		return

@@ -129,7 +129,8 @@ export function DeleteDialog({
         {project && (
           <>
             <p>
-              Der Ordner dieser Grundplatte wird mit den Einstellungen und{" "}
+              Der Ordner dieser Grundplatte wird mit den Einstellungen
+              {hashes?.["drawer.json"] !== undefined && ", der Schubladenanordnung"} und{" "}
               {project.segments.length === 1
                 ? "der Segmentdatei"
                 : `allen ${project.segments.length} Segmentdateien`}{" "}
@@ -139,6 +140,7 @@ export function DeleteDialog({
               <summary>Betroffene Dateien anzeigen</summary>
               <ul>
                 <li>gridflock.json</li>
+                {hashes?.["drawer.json"] !== undefined && <li>drawer.json</li>}
                 {project.segments.map((s) => (
                   <li key={s.file}>{s.file}</li>
                 ))}

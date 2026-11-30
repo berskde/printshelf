@@ -4,6 +4,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RotateCcw, MousePointer2, Move } from "lucide-react";
 import { type BinParams, type Model, type Params, type Project, meshURL, err } from "./data";
 import { ModelDimensions } from "./ModelDimensions";
+import { palette } from "./palette";
 
 export default function Viewer({ model }: { model: Model }) {
   return <MeshViewer source={meshURL(model)} dimensions={model.dimensions} />;
@@ -81,18 +82,7 @@ function MeshViewer({
       if (abort.signal.aborted) return;
       if (!buf.byteLength || buf.byteLength % 36)
         throw new Error("Die Datei enthält kein vollständiges Dreiecksnetz.");
-      // Canvas resolves CSS palette colors, including OKLCH, to the sRGB used by Three.js.
-      const swatch = document.createElement("canvas");
-      swatch.width = swatch.height = 1;
-      const context = swatch.getContext("2d", { colorSpace: "srgb", willReadFrequently: true });
-      if (!context) throw new Error("Die Farben der 3D-Ansicht konnten nicht geladen werden.");
-      const styles = getComputedStyle(el);
-      const paletteColor = (name: string) => {
-        context.fillStyle = styles.getPropertyValue(name).trim();
-        context.fillRect(0, 0, 1, 1);
-        const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
-        return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
-      };
+      const paletteColor = palette(el);
       const renderer = new THREE.WebGLRenderer({
         antialias: true,
         alpha: true,

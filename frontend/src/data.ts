@@ -8,6 +8,8 @@ export type Report = {
   u: number;
   lip: boolean | string;
   heightMM: number;
+  /** Distance between matching feet in mm: 42, 21 or 10.5. */
+  pitch?: number;
   grid: Feature;
   height: Feature;
   rim: Feature;
@@ -78,6 +80,29 @@ export type Project = {
   folder: string;
   segments: Segment[];
 };
+export type DrawerItem = {
+  id: string;
+  model?: string;
+  label?: string;
+  x: number;
+  y: number;
+  w: number;
+  d: number;
+  u: number;
+  lip: boolean;
+  /** Clockwise seen from above, in degrees: 0, 90, 180 or 270. */
+  rotation?: number;
+};
+export type Drawer = { version: 1; height?: number; items: DrawerItem[] };
+export type DrawerGrid = {
+  columns: number;
+  rows: number;
+  originX: number;
+  originY: number;
+  halfColumn: boolean;
+  halfRow: boolean;
+};
+export type DrawerState = { drawer: Drawer; hash: string; grid: DrawerGrid };
 export const empty: State = {
   models: [],
   folders: [],
