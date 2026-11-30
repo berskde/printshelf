@@ -21,14 +21,15 @@ func TestReferenceExports(t *testing.T) {
 func TestReferenceModifications(t *testing.T) {
 	for _, x := range []struct {
 		file, grid, rim string
-		x, y            float64
+		x, y, pitch     float64
 	}{
-		{"two-sides", Match, Different, 2, 1},
-		{"square-feet", Different, Match, 0, 0},
-		{"overhang", Match, Match, 2, 1},
-		{"half-grid", Match, Match, 1.5, 1},
-		{"lite-magnets", Match, Match, 1, 1},
-		{"refined", Match, Match, 1, 1},
+		{"two-sides", Match, Different, 2, 1, 42},
+		{"square-feet", Different, Match, 0, 0, 0},
+		{"overhang", Match, Match, 2, 1, 42},
+		{"half-grid", Match, Match, 1.5, 1, 21},
+		{"quarter-grid", Match, Match, 0.75, 0.25, 10.5},
+		{"lite-magnets", Match, Match, 1, 1, 42},
+		{"refined", Match, Match, 1, 1, 42},
 	} {
 		t.Run(x.file, func(t *testing.T) {
 			ms, err := mesh.Read("testdata/" + x.file + ".3mf")
@@ -36,7 +37,7 @@ func TestReferenceModifications(t *testing.T) {
 				t.Fatal(err)
 			}
 			r := Check(ms)[0]
-			if r.Grid.Status != x.grid || r.Rim.Status != x.rim || r.X != x.x || r.Y != x.y {
+			if r.Grid.Status != x.grid || r.Rim.Status != x.rim || r.X != x.x || r.Y != x.y || r.Pitch != x.pitch {
 				t.Fatalf("%+v", r)
 			}
 		})

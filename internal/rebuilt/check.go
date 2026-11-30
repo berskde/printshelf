@@ -21,9 +21,11 @@ type Finding struct {
 	Detail string `json:"detail"`
 }
 type Report struct {
-	Name     string  `json:"name"`
-	X        float64 `json:"x"`
-	Y        float64 `json:"y"`
+	Name string  `json:"name"`
+	X    float64 `json:"x"`
+	Y    float64 `json:"y"`
+	// Pitch is the distance between matching feet in mm: 42, 21 or 10.5.
+	Pitch    float64 `json:"pitch,omitempty"`
 	U        int     `json:"u"`
 	Lip      string  `json:"lip"`
 	HeightMM float64 `json:"heightMM"`
@@ -65,9 +67,13 @@ func detect(s surface) (layout, bool) {
 		b.y1 = max(b.y1, c.y1)
 		widest = max(widest, c.width(), c.depth())
 	}
+	// Rebuilt divides the 42 mm grid for half- and quarter-grid feet and
+	// keeps the base profile and the 0.5 mm gap between the feet.
 	pitch := 42.
-	if math.Abs(widest-(21-8+2*footRadius(z))) < .8 {
-		pitch = 21
+	for _, p := range []float64{21, 10.5} {
+		if math.Abs(widest-(p-8+2*footRadius(z))) < .8 {
+			pitch = p
+		}
 	}
 	half := pitch/2 - 4 + footRadius(z)
 	nx := max(1, int(math.Round((b.width()-2*half)/pitch))+1)
@@ -104,7 +110,7 @@ func (l layout) feet(s surface) Finding {
 			}
 		}
 	}
-	return Finding{Match, fmt.Sprintf("%d × %d Füße im %.0f-mm-Raster, beide Fasen, Steg und Eckradien geprüft (±%.2f mm).", l.nx, l.ny, l.pitch, tol)}
+	return Finding{Match, fmt.Sprintf("%d × %d Füße im %g-mm-Raster, beide Fasen, Steg und Eckradien geprüft (±%.2f mm).", l.nx, l.ny, l.pitch, tol)}
 }
 
 func inspect(inst mesh.Instance) Report {
@@ -122,6 +128,7 @@ func inspect(inst mesh.Instance) Report {
 	r.Grid = l.feet(s)
 	if r.Grid.Status == Match {
 		r.X, r.Y = float64(l.nx)*l.pitch/42, float64(l.ny)*l.pitch/42
+		r.Pitch = l.pitch
 	}
 	body := l.body()
 	top, ok := perimeterHeight(s, body)
