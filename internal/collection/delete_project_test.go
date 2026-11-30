@@ -74,7 +74,7 @@ func TestDeleteCompleteProject(t *testing.T) {
 }
 
 func TestDeleteProjectRefusesChangedContents(t *testing.T) {
-	for _, modification := range []string{"segment", "manifest", "missing", "extra", "hidden", "directory", "symlink", "unconfirmed"} {
+	for _, modification := range []string{"segment", "manifest", "missing", "extra", "hidden", "directory", "symlink", "unconfirmed", "layout"} {
 		t.Run(modification, func(t *testing.T) {
 			s := store(t)
 			p := storedProjectForDeletion(t, s)
@@ -112,6 +112,9 @@ func TestDeleteProjectRefusesChangedContents(t *testing.T) {
 				}
 			case "unconfirmed":
 				delete(hashes, projectManifest)
+			case "layout":
+				preserved = filepath.Join(dir, DrawerFile)
+				write(t, preserved, []byte(`{"version":1,"items":[]}`))
 			}
 			if err != nil {
 				t.Fatal(err)

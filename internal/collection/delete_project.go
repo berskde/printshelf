@@ -84,6 +84,11 @@ func projectHashes(root *os.Root, expected gridflock.Project) (map[string]string
 		return nil, err
 	}
 	for _, entry := range entries {
+		if entry.Name() == DrawerFile && entry.Type().IsRegular() {
+			files[DrawerFile] = "" // the optional bin layout belongs to the project
+		}
+	}
+	for _, entry := range entries {
 		if _, owned := files[entry.Name()]; !owned || !entry.Type().IsRegular() {
 			return nil, fmt.Errorf("Der Ordner der Grundplatte enthält einen zusätzlichen oder verknüpften Eintrag: %s", path.Join(expected.Folder, entry.Name()))
 		}
@@ -118,6 +123,14 @@ func projectHashes(root *os.Root, expected gridflock.Project) (map[string]string
 		}
 		files[seg.File] = hash
 	}
+	if _, planned := files[DrawerFile]; planned {
+		data, err := root.ReadFile(DrawerFile)
+		if err != nil {
+			return nil, err
+		}
+		sum := sha256.Sum256(data)
+		files[DrawerFile] = hex.EncodeToString(sum[:])
+	}
 	return files, nil
 }
 
@@ -135,7 +148,7 @@ func (s *Store) DeleteProject(project gridflock.Project, hashes map[string]strin
 	if err != nil {
 		return err
 	}
-	if len(hashes) != len(project.Segments)+1 {
+	if n := len(project.Segments) + 1; len(hashes) != n && len(hashes) != n+1 {
 		return errors.New("Bitte das Löschen der Grundplatte mit allen Segmenten bestätigen")
 	}
 	records, err := s.records()
@@ -180,6 +193,9 @@ func (s *Store) DeleteProject(project gridflock.Project, hashes map[string]strin
 	if err != nil {
 		return restore(err)
 	}
+	if len(current) != len(hashes) {
+		return restore(fmt.Errorf("Die Schubladenanordnung in %s wurde geändert. Bitte die Grundplatte erneut öffnen.", project.Folder))
+	}
 	for file, got := range current {
 		if hashes[file] != got {
 			return restore(fmt.Errorf("Die Datei %s wurde geändert. Bitte die Grundplatte erneut öffnen.", path.Join(project.Folder, file)))
@@ -206,6 +222,11 @@ func (s *Store) DeleteProject(project gridflock.Project, hashes map[string]strin
 	}
 	for _, seg := range project.Segments {
 		if err := root.Remove(seg.File); err != nil {
+			return cleanupError(err)
+		}
+	}
+	if _, planned := current[DrawerFile]; planned {
+		if err := root.Remove(DrawerFile); err != nil {
 			return cleanupError(err)
 		}
 	}

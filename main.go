@@ -196,6 +196,20 @@ func (d *desktop) action(r *http.Request) (any, error) {
 		return store.CreateBin(r.Context(), q, d.currentTemplates())
 	case "addModelPhotos", "setModelCover", "removeModelPhoto":
 		return changeModelPhotos(store, r)
+	case "drawer":
+		var q struct {
+			Folder string `json:"folder"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+			return nil, err
+		}
+		return store.Drawer(q.Folder)
+	case "saveDrawer":
+		var q collection.DrawerRequest
+		if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+			return nil, err
+		}
+		return store.SaveDrawer(q)
 	case "generate", "projects", "open", "openBaseplate", "suggest":
 		if err := store.Available(); err != nil {
 			return nil, err
